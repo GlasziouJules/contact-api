@@ -1,0 +1,45 @@
+### Créer un contact (201)
+POST http://localhost:8080/contact
+Content-Type: application/json
+
+{
+  "email": "jean@example.com",
+  "object": "Demande de devis",
+  "content": "Bonjour, je souhaite recevoir un devis."
+}
+
+### Même email moins d'une minute après (429)
+POST http://localhost:8080/contact
+Content-Type: application/json
+
+{
+  "email": "jean@example.com",
+  "object": "Demande de devis",
+  "content": "Bonjour, je souhaite recevoir un devis."
+}
+
+### Payload invalide (422)
+POST http://localhost:8080/contact
+Content-Type: application/json
+
+{
+  "email": "pas-un-email",
+  "object": "court",
+  "content": null
+}
+
+### Récupérer un contact (200)
+GET http://localhost:8080/contact/1
+
+### Contact inexistant (404)
+GET http://localhost:8080/contact/999
+
+### Mettre à jour un contact (200)
+PATCH http://localhost:8080/contact/1
+Content-Type: application/json
+
+{
+  "email": "jean.dupont@example.com",
+  "object": "Objet mis à jour",
+  "content": "Nouveau contenu du message."
+}
